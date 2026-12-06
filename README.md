@@ -13,14 +13,11 @@ it is live at **https://ggr992.github.io/**.
 
 There is nothing to install and nothing to build.
 
-## How to change some text (in the browser, no tools needed)
+## modify link
 
-1. Open https://github.com/GGR992/GGR992.github.io and click `index.html`.
-2. Click the pencil icon (top right of the file, "Edit this file").
-3. Press `Ctrl + F` and type the text you want to change, for example your email address.
-   Change it in **every** place it appears (the email is in 4 places: near the top in the
-   `application/ld+json` block, in the print line under your name, and twice in the Contact section).
-4. Click the green **Commit changes...** button, then **Commit changes** again.
+1. Open https://github.com/GGR992/GGR992.github.io  `index.html`.
+2. pencil icon.
+3. Click the green **Commit changes...** button, then **Commit changes** again.
 5. Wait 1 to 2 minutes and refresh https://ggr992.github.io/ to see the change.
 
 ## How to update the PDF after changing the text
@@ -34,9 +31,6 @@ There is nothing to install and nothing to build.
 
 ## Numbers to update once a year
 
-The site shows how long things lasted, not dates, so a few numbers are typed in by hand.
-Around each July, open `index.html` (steps above), press `Ctrl + F` and update:
-
-* `5+` (years in data analyst roles) and `9+` (years with one employer): they appear in the top section and in the About and Experience text.
-* `3+ years` for the current role: it appears twice, once in `data-label="Senior WFM Data Analyst (3+ years)"` and once in `3+ years, current role`.
+Numbers are hardcoded
+Around each July, open `index.html` (steps above), press `Ctrl + F` and update
   Also raise `data-years="3.4"` on the same line by 1 (it sets the length of the coloured timeline bar).
