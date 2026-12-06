@@ -9,7 +9,7 @@
 <meta property="og:description" content="Data analyst in Bucharest: SQL, SSIS, Power BI and Microsoft Fabric.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://ggr992.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ff4a1c'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23111'%3EGR%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fff'/%3E%3Cpath d='M32 24.2A14 14 0 0 1 32 43.8A14 14 0 0 1 32 24.2Z' fill='%23ff4a1c'/%3E%3Cg fill='none' stroke='%23111' stroke-width='4.5' stroke-linecap='round'%3E%3Ccircle cx='22' cy='34' r='14'/%3E%3Ccircle cx='42' cy='34' r='14'/%3E%3Cpath d='M9 29L4 25M55 29L60 25'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -29,8 +29,10 @@
 </script>
 <style>
 /* VOICE  personal website for recruiters: confident, plain, nothing oversold
-   IDEA   a SQL Server query and its results grid: the person who lives in SQL answers "what can you do?" with a query
-   PICTURE the query editor with its result set, sitting on a vermilion field that bleeds to both edges
+   IDEA   a SQL Server query and its results grid: the person who lives in SQL answers "what can you do?" with a query;
+          the nav is a map of the page, like a query progress bar, filling as you read
+   PICTURE Gabi's symbol (round glasses drawn as a JOIN: raw rows in one lens, a bar chart in the other), then the
+          query editor with its result set on a vermilion grid-paper field that bleeds to both edges
    COLOUR white or near-black ground, ink, vermilion #ff4a1c as the one solid field; muted warm grey support
    TYPE   Sofia Sans Condensed 800 for the name and headings, Instrument Sans for text, JetBrains Mono only inside the editor
    LAYOUT laptop: nav, name across the top with three key figures on its right, the vermilion band with the query below.
@@ -39,7 +41,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:18px}
@@ -50,15 +52,32 @@ a{color:inherit}
 .band{padding-block:clamp(40px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .prt{display:none}
 .lead{font-size:19px;color:var(--muted);max-width:62ch}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{font-family:"Sofia Sans Condensed",Inter,sans-serif;font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--red);color:var(--onred);font-style:normal;font-size:16px}
-.links{display:flex;gap:4px;flex-wrap:wrap}
-.links a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px}
-.links a:hover,.links a:focus-visible{background:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.navrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 28px}
+.brand{font-family:"Sofia Sans Condensed",Inter,sans-serif;font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.glyph{width:46px;height:30px;flex:none}
+.glyph .o,.mark .o{fill:none;stroke:var(--ink);stroke-linecap:round}
+.glyph .j,.mark .j{fill:var(--red)}
+.map{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.map li{flex:1 1 0;min-width:22px}
+.map a{display:block;text-decoration:none;padding:4px 0 6px;font-size:13.5px;color:var(--muted);border-radius:6px}
+.map a span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}
+.map i{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.map b{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(var(--f,0))}
+.map a.on{color:var(--ink);font-weight:600}
+.map a:hover span{color:var(--ink)}
+.left{font-size:13.5px;color:var(--muted);white-space:nowrap;text-align:right;min-width:10.5em}
+.left b{color:var(--ink);font-weight:600}
 a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;padding-bottom:36px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"name mark" "role mark" "lead mark" "btns mark" "figs mark";column-gap:clamp(24px,5vw,72px);align-items:start}
+.name{grid-area:name}.role{grid-area:role}.hero .lead{grid-area:lead}.btns{grid-area:btns}.figs{grid-area:figs}
+.mark{grid-area:mark;align-self:center;margin:0;text-align:center}
+.mark svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.mark figcaption{font-size:14.5px;color:var(--muted);max-width:34ch;margin:10px auto 0}
+.mark .cell{fill:var(--ink)}
+.mark .cell.m{fill:color-mix(in srgb,var(--ink) 30%,transparent)}
+.mark .barr{fill:color-mix(in srgb,var(--ink) 75%,transparent)}
+.mark .barr.hot{fill:var(--red)}
 .name{font-size:clamp(68px,11vw,150px);line-height:.92;letter-spacing:-.03em}
 .role{font-family:"Sofia Sans Condensed",Inter,sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin:14px 0 10px}
 .hero .lead{margin-bottom:22px}
@@ -66,10 +85,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 16px "Instrument Sans",Inter,sans-serif;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .btn.main{background:var(--ink);color:var(--bg)}
 .btn:hover{transform:translateY(-1px)}
-.figs{display:grid;gap:18px;padding-left:28px;border-left:2px solid var(--line)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:18px clamp(20px,4vw,48px);margin-top:30px;padding-top:20px;border-top:2px solid var(--line)}
 .fig b{display:block;font-family:"Sofia Sans Condensed",Inter,sans-serif;font-size:clamp(44px,5vw,64px);line-height:1;font-weight:800;color:var(--redink);white-space:nowrap}
 .fig>span{color:var(--muted);font-size:15px}
-.field{background:var(--red);padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px)}
+.field,.contact{background-color:var(--red);background-image:linear-gradient(rgba(18,13,11,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(18,13,11,.07) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
+.field{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px)}
 .editor{background:var(--panel);border-radius:14px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -24px rgba(0,0,0,.45);overflow:hidden}
 .tabs{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
 .tabs .dot{width:11px;height:11px;border-radius:50%;background:var(--line)}
@@ -128,7 +148,7 @@ tbody tr:hover{background:var(--soft)}
 .meter .t{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .meter .t i{display:block;height:100%;background:var(--red)}
 .meter b{text-align:right}
-.contact{background:var(--red);color:var(--onred)}
+.contact{color:var(--onred)}
 .contact h2{color:var(--onred)}
 .contact .two{align-items:center}
 .contact p{font-size:19px;max-width:52ch}
@@ -140,15 +160,37 @@ tbody tr:hover{background:var(--soft)}
 .contact .btn{border-color:var(--onred);color:var(--onred)}
 footer{padding:22px max(5vw,16px);color:var(--muted);font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr));padding-left:0;border-left:0;border-top:2px solid var(--line);padding-top:18px}}
+.tabs .ok.busy::before{background:#e0a100}
+@media (prefers-reduced-motion:no-preference){
+.mark .o{stroke-dasharray:320;stroke-dashoffset:320;animation:draw 1s ease forwards}
+.mark .o.r{animation-delay:.25s}
+.mark .o.t{stroke-dasharray:30;stroke-dashoffset:30;animation-delay:1s;animation-duration:.4s}
+.mark .j{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;animation:pop .5s 1.05s cubic-bezier(.3,1.6,.5,1) forwards}
+.mark .cell{transform:scaleX(0);transform-box:fill-box;transform-origin:left;animation:grow .45s ease forwards;animation-delay:calc(1.3s + var(--d,0s))}
+.mark .barr{transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;animation:grow .5s ease forwards;animation-delay:calc(1.5s + var(--d,0s))}
+.motion .wait tbody tr{opacity:0;transform:translateY(8px)}
+.motion .run tbody tr{transition:opacity .35s ease,transform .35s ease}
+.motion .line .bar{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.25,.7,.25,1)}
+.motion .line.in .bar{clip-path:inset(0 0 0 0)}
+.motion .lang .t i{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.25,.7,.25,1)}
+.motion .lang.in .t i{transform:none}
+.motion .lang.in .meter:nth-of-type(2) .t i{transition-delay:.12s}
+.motion .lang.in .meter:nth-of-type(3) .t i{transition-delay:.24s}
+.motion .lang.in .meter:nth-of-type(4) .t i{transition-delay:.36s}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes grow{to{transform:none}}
+@media (max-width:900px){.map a span{font-size:12.5px}.left{min-width:0}.left .to{display:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig b{font-size:38px}}
 @media (max-width:760px){.seg{font-size:0;padding:0}.two{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.links{width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none;padding:8px 10px}.fig b{font-size:40px}.fig>span{font-size:13.5px}pre{font-size:13.5px;padding:14px}.tabs .ok{display:none}table{font-size:15px}thead{display:none}tbody tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line);gap:4px}td{display:block;padding:0;border:0;width:auto!important}td.n{display:none}.ticks span:nth-child(even){display:none}}
+@media (max-width:600px){.navrow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.map{grid-column:1/-1;grid-row:2;gap:4px}.map a{padding:6px 0}.map a span{display:none}.brand{font-size:20px}.glyph{width:38px;height:25px}.hero{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"name mark" "role role" "lead lead" "btns btns" "figs figs";column-gap:12px}.mark{align-self:end}.mark figcaption{display:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fig b{font-size:40px}.fig>span{font-size:13.5px}pre{font-size:13.5px;padding:14px}.tabs .ok{display:none}table{font-size:15px}thead{display:none}tbody tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line);gap:4px}td{display:block;padding:0;border:0;width:auto!important}td.n{display:none}.ticks span:nth-child(even){display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none}.btn:hover{transform:none}}
 @media print{
   @page{margin:13mm 15mm}
   :root{--bg:#fff;--ink:#111;--muted:#444;--line:#ccc;--soft:#fff;--panel:#fff;--redink:#111}
   body{font:10pt/1.4 Inter,"Instrument Sans",Arial,sans-serif;background:#fff;color:#111}
-  nav,.btns,.figs,pre,.tabs,.foot,.line,.card,.scr,.web,footer,.cur,.contact{display:none!important}
+  nav,.btns,.figs,.mark,pre,.tabs,.foot,.line,.card,.scr,.web,footer,.cur,.contact{display:none!important}
+  tbody tr{opacity:1!important;transform:none!important}
   .prt{display:block}
   .band,.field{padding:0;background:#fff!important;color:#111}
   h1,h2,h3{font-family:Inter,Arial,sans-serif;letter-spacing:0}
@@ -194,43 +236,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top"><i>GR</i>Gabi Rosu</a>
-    <div class="links">
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </div>
+<nav aria-label="Page map">
+  <div class="wrap navrow">
+    <a class="brand" href="#top"><svg class="glyph" viewBox="0 0 64 42" aria-hidden="true"><path class="j" d="M32 12A15 15 0 0 1 32 32A15 15 0 0 1 32 12Z"/><circle class="o" cx="22" cy="22" r="13.5" stroke-width="4.5"/><circle class="o" cx="42" cy="22" r="13.5" stroke-width="4.5"/><path class="o" d="M8.5 17.5L3 14M55.5 17.5L61 14" stroke-width="4.5"/></svg><span>Gabi Rosu</span></a>
+    <ol class="map" id="map">
+      <li><a href="#top" title="Intro"><span>Intro</span><i><b></b></i></a></li>
+      <li><a href="#skills" title="Skills"><span>Skills</span><i><b></b></i></a></li>
+      <li><a href="#about" title="About"><span>About</span><i><b></b></i></a></li>
+      <li><a href="#experience" title="Experience"><span>Experience</span><i><b></b></i></a></li>
+      <li><a href="#education" title="Education"><span>Education</span><i><b></b></i></a></li>
+      <li><a href="#contact" title="Contact"><span>Contact</span><i><b></b></i></a></li>
+    </ol>
+    <span class="left" id="left" aria-live="off">about 3 min<span class="to"> to the end</span></span>
   </div>
 </nav>
 
-<header id="top" class="band">
+<header id="top" class="band" data-map="Intro">
   <div class="wrap hero">
-    <div>
-      <h1 class="name">Gabi Rosu</h1>
-      <p class="role">Data analyst: SQL, ETL and BI reporting</p>
-      <p class="prt">Bucharest, Romania | gabi.rosu@icloud.com | ggr992.github.io</p>
-      <p class="lead web">I work in SQL every day, move data between systems with SSIS, and build reports in Power BI and Microsoft Fabric. Based in Bucharest.</p>
-      <div class="btns">
-        <a class="btn main" href="#contact">Get in touch</a>
-        <a class="btn pdf" href="Gabi_Rosu_CV.pdf" download>Download CV (PDF)</a>
-      </div>
+    <h1 class="name">Gabi Rosu</h1>
+    <p class="role">Data analyst: SQL, ETL and BI reporting</p>
+    <p class="prt">Bucharest, Romania | gabi.rosu@icloud.com | ggr992.github.io</p>
+    <p class="lead web">I work in SQL every day, move data between systems with SSIS, and build reports in Power BI and Microsoft Fabric. Based in Bucharest.</p>
+    <div class="btns">
+      <a class="btn main" href="#contact">Get in touch</a>
+      <a class="btn pdf" href="Gabi_Rosu_CV.pdf" download>Download CV (PDF)</a>
     </div>
     <div class="figs" aria-label="Key figures">
       <div class="fig"><b><span data-since="2021-07">5</span>+</b><span>years in data analyst roles</span></div>
       <div class="fig"><b><span data-since="2017-07">9</span>+</b><span>years at Conduent, in a global team</span></div>
       <div class="fig"><b>C1–C2</b><span>English, every day at work</span></div>
     </div>
+    <figure class="mark">
+      <svg viewBox="0 0 240 150" role="img" aria-labelledby="mark-t">
+        <title id="mark-t">Gabi's symbol: round glasses drawn as a SQL join</title>
+        <rect class="cell" x="46" y="62" width="22" height="8" rx="2"/><rect class="cell m" x="72" y="62" width="32" height="8" rx="2"/>
+        <rect class="cell" x="46" y="77" width="22" height="8" rx="2" style="--d:.1s"/><rect class="cell m" x="72" y="77" width="26" height="8" rx="2" style="--d:.1s"/>
+        <rect class="cell" x="46" y="92" width="22" height="8" rx="2" style="--d:.2s"/><rect class="cell m" x="72" y="92" width="30" height="8" rx="2" style="--d:.2s"/>
+        <rect class="barr" x="134" y="82" width="11" height="20" rx="2"/>
+        <rect class="barr" x="150" y="70" width="11" height="32" rx="2" style="--d:.1s"/>
+        <rect class="barr hot" x="166" y="58" width="11" height="44" rx="2" style="--d:.2s"/>
+        <rect class="barr" x="182" y="76" width="11" height="26" rx="2" style="--d:.3s"/>
+        <path class="j" d="M120 54.49A50 50 0 0 1 120 105.51A50 50 0 0 1 120 54.49Z"/>
+        <circle class="o" cx="77" cy="80" r="50" stroke-width="7"/>
+        <circle class="o r" cx="163" cy="80" r="50" stroke-width="7"/>
+        <path class="o t" d="M30 63L8 51M210 63L232 51" stroke-width="7"/>
+      </svg>
+      <figcaption>My symbol: round glasses drawn as a SQL join, with raw rows in one lens and the finished report in the other.</figcaption>
+    </figure>
   </div>
 </header>
 
-<section id="skills" class="band field" aria-labelledby="skills-h">
+<section id="skills" class="band field" aria-labelledby="skills-h" data-map="Skills">
   <div class="wrap">
     <div class="editor">
-      <div class="tabs" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="file">skills.sql</span><span class="ok">Query executed successfully</span></div>
+      <div class="tabs" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="file">skills.sql</span><span class="ok" id="status">Query executed successfully</span></div>
 <pre aria-label="SQL query"><code><span class="c">-- What I work with, strongest first</span>
 <span class="k">SELECT</span>   skill, level, how_i_use_it
 <span class="k">FROM</span>     cv.Skills
@@ -252,12 +311,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           </tbody>
         </table>
       </div>
-      <div class="foot" aria-hidden="true"><span id="rows">(8 rows affected)</span><span>Bucharest, Romania</span></div>
+      <div class="foot" aria-hidden="true"><span id="rows">(8 rows affected)</span><span id="elapsed">00:00:01</span></div>
     </div>
   </div>
 </section>
 
-<section id="about" class="band" aria-labelledby="about-h">
+<section id="about" class="band" aria-labelledby="about-h" data-map="About">
   <div class="wrap two">
     <div>
       <h2 id="about-h"><span class="scr">About me</span><span class="prt">Professional Summary</span></h2>
@@ -278,11 +337,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="experience" class="band" aria-labelledby="exp-h" style="padding-top:0">
+<section id="experience" class="band" aria-labelledby="exp-h" style="padding-top:0" data-map="Experience">
   <div class="wrap">
     <h2 id="exp-h"><span class="scr">Experience</span><span class="prt">Work Experience</span></h2>
     <p class="lead web">Over <span data-since="2017-07">9</span> years at Conduent, moving from operations planning into data analysis, after two years in hospital IT.</p>
-    <div class="line" aria-hidden="true">
+    <div class="line" aria-hidden="true" data-reveal>
       <div class="bar" id="bar"></div>
       <div class="ticks" id="ticks"></div>
     </div>
@@ -339,7 +398,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="education" class="band" aria-labelledby="edu-h" style="background:var(--soft)">
+<section id="education" class="band" aria-labelledby="edu-h" style="background:var(--soft)" data-map="Education">
   <div class="wrap two">
     <div class="edu">
       <h2 id="edu-h">Education</h2>
@@ -357,7 +416,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="meta">Automotive Diagnostic Technician (2011 – 2015) and AutoCAD Technician Designer (2008 – 2011), Mihail Sturdza Technical College, Iasi</div>
       </div>
     </div>
-    <div class="lang">
+    <div class="lang" data-reveal>
       <h2>Languages</h2>
       <h3>Romanian: native</h3>
       <h3 style="margin-top:22px">English</h3>
@@ -369,7 +428,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="contact" class="band contact" aria-labelledby="contact-h">
+<section id="contact" class="band contact" aria-labelledby="contact-h" data-map="Contact">
   <div class="wrap two">
     <div>
       <h2 id="contact-h">Let's talk about a data role</h2>
@@ -416,6 +475,64 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   // Inside a preview frame the PDF is not available, so hide its buttons there.
   if (window.self !== window.top) for (const b of document.querySelectorAll('.pdf')) b.style.display = 'none';
+
+  // Page map: one segment per section, sized by its height, filling as you read.
+  const secs = [...document.querySelectorAll('[data-map]')];
+  const links = [...document.querySelectorAll('#map a')];
+  const left = document.getElementById('left');
+  const words = secs.map(x => (x.innerText || '').split(/\s+/).filter(Boolean).length);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+    const y = window.scrollY, p = max > 0 ? Math.min(1, y / max) : 1;
+    const ref = y + vh * p;
+    let rest = 0, on = 0;
+    secs.forEach((x, i) => {
+      const top = x.getBoundingClientRect().top + y, h = x.offsetHeight || 1;
+      const f = Math.max(0, Math.min(1, (ref - top) / h));
+      links[i].parentElement.style.flexGrow = String(h);
+      links[i].firstElementChild.nextElementSibling.firstElementChild.style.setProperty('--f', f.toFixed(3));
+      if (ref >= top) on = i;
+      rest += words[i] * (1 - f);
+    });
+    links.forEach((a, i) => a.classList.toggle('on', i === on));
+    const mins = Math.ceil(rest / 200), name = links[on].title;
+    const small = window.matchMedia('(max-width:600px)').matches ? '<b>' + name + '</b> · ' : '';
+    left.innerHTML = small + (p >= 0.995 ? 'You reached the end' : rest < 100 ? 'under a minute<span class="to"> to the end</span>' : 'about ' + mins + ' min<span class="to"> to the end</span>');
+  };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  const sizeWatch = new ResizeObserver(ask);
+  sizeWatch.observe(document.body);
+  update();
+
+  // Scroll effects, only when the reader's device allows motion.
+  const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window;
+  if (motion) {
+    document.documentElement.classList.add('motion');
+    const editor = document.querySelector('.editor'), status = document.getElementById('status');
+    const rowsEl = document.getElementById('rows'), elapsed = document.getElementById('elapsed');
+    const trs = [...editor.querySelectorAll('tbody tr')];
+    editor.classList.add('wait');
+    status.textContent = 'Ready';
+    rowsEl.textContent = '(0 rows affected)';
+    const runQuery = () => {
+      status.textContent = 'Executing query…';
+      status.classList.add('busy');
+      trs.forEach((r, i) => { r.style.transitionDelay = (300 + i * 110) + 'ms'; });
+      editor.classList.add('run');
+      requestAnimationFrame(() => editor.classList.remove('wait'));
+      let shown = 0;
+      const step = setInterval(() => { shown++; rowsEl.textContent = '(' + Math.min(shown, trs.length) + ' rows affected)'; if (shown >= trs.length) clearInterval(step); }, 110);
+      setTimeout(() => { status.textContent = 'Query executed successfully'; status.classList.remove('busy'); elapsed.textContent = '00:00:0' + Math.max(1, Math.round((300 + trs.length * 110) / 1000)); }, 450 + trs.length * 110);
+    };
+    const queryWatch = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { queryWatch.disconnect(); runQuery(); } }, { threshold: 0.35 });
+    queryWatch.observe(editor);
+    const revealWatch = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); revealWatch.unobserve(e.target); } }, { threshold: 0.4 });
+    for (const el of document.querySelectorAll('[data-reveal]')) revealWatch.observe(el);
+  }
 
   const copy = document.getElementById('copy');
   copy.addEventListener('click', async () => {
