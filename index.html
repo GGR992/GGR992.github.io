@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabi Rosu, Data Analyst</title>
-<meta name="description" content="Gabi Rosu, data analyst in Bucharest. SQL (Microsoft SQL Server, T-SQL) every day, SSIS for ETL, and reporting in Power BI and Microsoft Fabric.">
+<meta name="description" content="Gabi Rosu, data analyst. SQL (Microsoft SQL Server, T-SQL) every day, SSIS for ETL, complex pipelines in Microsoft Fabric, and reports in Power BI.">
 <meta property="og:title" content="Gabi Rosu, Data Analyst">
-<meta property="og:description" content="Data analyst in Bucharest: SQL, SSIS, Power BI and Microsoft Fabric.">
+<meta property="og:description" content="Data analyst: SQL, SSIS, Microsoft Fabric pipelines and Power BI.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://ggr992.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fff'/%3E%3Cpath d='M32 24.2A14 14 0 0 1 32 43.8A14 14 0 0 1 32 24.2Z' fill='%23ff4a1c'/%3E%3Cg fill='none' stroke='%23111' stroke-width='4.5' stroke-linecap='round'%3E%3Ccircle cx='22' cy='34' r='14'/%3E%3Ccircle cx='42' cy='34' r='14'/%3E%3Cpath d='M9 29L4 25M55 29L60 25'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fff'/%3E%3Cpath d='M29 24L35 24A14 13 0 0 1 32 32A14 13 0 0 1 29 24Z' fill='%23ff4a1c'/%3E%3Cpath d='M7 24A14 13 0 0 0 35 24M29 24A14 13 0 0 0 57 24M7 24L57 24M7 24.5L2 22M57 24.5L62 22' fill='none' stroke='%23111' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -21,9 +21,8 @@
   "jobTitle": "Data Analyst",
   "url": "https://ggr992.github.io/",
   "email": "mailto:gabi.rosu@icloud.com",
-  "address": {"@type": "PostalAddress", "addressLocality": "Bucharest", "addressCountry": "RO"},
   "worksFor": {"@type": "Organization", "name": "Conduent Romania"},
-  "knowsAbout": ["SQL", "Microsoft SQL Server", "T-SQL", "SSIS", "ETL", "Power BI", "Microsoft Fabric", "Data analysis", "Reporting", "Database documentation"],
+  "knowsAbout": ["SQL", "Microsoft SQL Server", "T-SQL", "SSIS", "ETL", "Power BI", "Microsoft Fabric", "Data pipelines", "Data analysis", "Reporting", "Database documentation"],
   "knowsLanguage": ["Romanian", "English"]
 }
 </script>
@@ -55,8 +54,8 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
 .navrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 28px}
 .brand{font-family:"Sofia Sans Condensed",Inter,sans-serif;font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.glyph{width:46px;height:30px;flex:none}
-.glyph .o,.mark .o{fill:none;stroke:var(--ink);stroke-linecap:round}
+.glyph{width:52px;height:18px;flex:none}
+.glyph .o,.mark .o{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
 .glyph .j,.mark .j{fill:var(--red)}
 .map{display:flex;gap:6px;list-style:none;margin:0;padding:0}
 .map li{flex:1 1 0;min-width:22px}
@@ -162,9 +161,10 @@ footer{padding:22px max(5vw,16px);color:var(--muted);font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tabs .ok.busy::before{background:#e0a100}
 @media (prefers-reduced-motion:no-preference){
-.mark .o{stroke-dasharray:320;stroke-dashoffset:320;animation:draw 1s ease forwards}
-.mark .o.r{animation-delay:.25s}
-.mark .o.t{stroke-dasharray:30;stroke-dashoffset:30;animation-delay:1s;animation-duration:.4s}
+.mark .o{stroke-dasharray:100;stroke-dashoffset:100;animation:draw .9s ease forwards}
+.mark .o.r{animation-delay:.2s}
+.mark .o.b{animation-delay:.55s;animation-duration:.6s}
+.mark .o.t{animation-delay:1s;animation-duration:.4s}
 .mark .j{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;animation:pop .5s 1.05s cubic-bezier(.3,1.6,.5,1) forwards}
 .mark .cell{transform:scaleX(0);transform-box:fill-box;transform-origin:left;animation:grow .45s ease forwards;animation-delay:calc(1.3s + var(--d,0s))}
 .mark .barr{transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;animation:grow .5s ease forwards;animation-delay:calc(1.5s + var(--d,0s))}
@@ -183,7 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @keyframes grow{to{transform:none}}
 @media (max-width:900px){.map a span{font-size:12.5px}.left{min-width:0}.left .to{display:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig b{font-size:38px}}
 @media (max-width:760px){.seg{font-size:0;padding:0}.two{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.navrow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.map{grid-column:1/-1;grid-row:2;gap:4px}.map a{padding:6px 0}.map a span{display:none}.brand{font-size:20px}.glyph{width:38px;height:25px}.hero{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"name mark" "role role" "lead lead" "btns btns" "figs figs";column-gap:12px}.mark{align-self:end}.mark figcaption{display:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fig b{font-size:40px}.fig>span{font-size:13.5px}pre{font-size:13.5px;padding:14px}.tabs .ok{display:none}table{font-size:15px}thead{display:none}tbody tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line);gap:4px}td{display:block;padding:0;border:0;width:auto!important}td.n{display:none}.ticks span:nth-child(even){display:none}}
+@media (max-width:600px){.navrow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.map{grid-column:1/-1;grid-row:2;gap:4px}.map a{padding:6px 0}.map a span{display:none}.brand{font-size:20px}.glyph{width:44px;height:15px}.hero{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"name mark" "role role" "lead lead" "btns btns" "figs figs";column-gap:12px}.mark{align-self:end}.mark figcaption{display:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fig b{font-size:40px}.fig>span{font-size:13.5px}pre{font-size:13.5px;padding:14px}.tabs .ok{display:none}table{font-size:15px}thead{display:none}tbody tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line);gap:4px}td{display:block;padding:0;border:0;width:auto!important}td.n{display:none}.ticks span:nth-child(even){display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none}.btn:hover{transform:none}}
 @media print{
   @page{margin:13mm 15mm}
@@ -238,7 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 <nav aria-label="Page map">
   <div class="wrap navrow">
-    <a class="brand" href="#top"><svg class="glyph" viewBox="0 0 64 42" aria-hidden="true"><path class="j" d="M32 12A15 15 0 0 1 32 32A15 15 0 0 1 32 12Z"/><circle class="o" cx="22" cy="22" r="13.5" stroke-width="4.5"/><circle class="o" cx="42" cy="22" r="13.5" stroke-width="4.5"/><path class="o" d="M8.5 17.5L3 14M55.5 17.5L61 14" stroke-width="4.5"/></svg><span>Gabi Rosu</span></a>
+    <a class="brand" href="#top"><svg class="glyph" viewBox="0 4 64 22" aria-hidden="true"><path class="j" d="M29 9L35 9A14 13 0 0 1 32 17A14 13 0 0 1 29 9Z"/><path class="o" d="M7 9A14 13 0 0 0 35 9M29 9A14 13 0 0 0 57 9M7 9L57 9M7 9.5L2 7M57 9.5L62 7" stroke-width="4"/></svg><span>Gabi Rosu</span></a>
     <ol class="map" id="map">
       <li><a href="#top" title="Intro"><span>Intro</span><i><b></b></i></a></li>
       <li><a href="#skills" title="Skills"><span>Skills</span><i><b></b></i></a></li>
@@ -255,8 +255,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap hero">
     <h1 class="name">Gabi Rosu</h1>
     <p class="role">Data analyst: SQL, ETL and BI reporting</p>
-    <p class="prt">Bucharest, Romania | gabi.rosu@icloud.com | ggr992.github.io</p>
-    <p class="lead web">I work in SQL every day, move data between systems with SSIS, and build reports in Power BI and Microsoft Fabric. Based in Bucharest.</p>
+    <p class="prt">gabi.rosu@icloud.com | ggr992.github.io</p>
+    <p class="lead web">I work in SQL every day, build and maintain complex pipelines in a Microsoft Fabric environment, move data between systems with SSIS, and build reports in Power BI.</p>
     <div class="btns">
       <a class="btn main" href="#contact">Get in touch</a>
       <a class="btn pdf" href="Gabi_Rosu_CV.pdf" download>Download CV (PDF)</a>
@@ -267,21 +267,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="fig"><b>C1–C2</b><span>English, every day at work</span></div>
     </div>
     <figure class="mark">
-      <svg viewBox="0 0 240 150" role="img" aria-labelledby="mark-t">
-        <title id="mark-t">Gabi's symbol: round glasses drawn as a SQL join</title>
-        <rect class="cell" x="46" y="62" width="22" height="8" rx="2"/><rect class="cell m" x="72" y="62" width="32" height="8" rx="2"/>
-        <rect class="cell" x="46" y="77" width="22" height="8" rx="2" style="--d:.1s"/><rect class="cell m" x="72" y="77" width="26" height="8" rx="2" style="--d:.1s"/>
-        <rect class="cell" x="46" y="92" width="22" height="8" rx="2" style="--d:.2s"/><rect class="cell m" x="72" y="92" width="30" height="8" rx="2" style="--d:.2s"/>
-        <rect class="barr" x="134" y="82" width="11" height="20" rx="2"/>
-        <rect class="barr" x="150" y="70" width="11" height="32" rx="2" style="--d:.1s"/>
-        <rect class="barr hot" x="166" y="58" width="11" height="44" rx="2" style="--d:.2s"/>
-        <rect class="barr" x="182" y="76" width="11" height="26" rx="2" style="--d:.3s"/>
-        <path class="j" d="M120 54.49A50 50 0 0 1 120 105.51A50 50 0 0 1 120 54.49Z"/>
-        <circle class="o" cx="77" cy="80" r="50" stroke-width="7"/>
-        <circle class="o r" cx="163" cy="80" r="50" stroke-width="7"/>
-        <path class="o t" d="M30 63L8 51M210 63L232 51" stroke-width="7"/>
+      <svg viewBox="0 26 240 72" role="img" aria-labelledby="mark-t">
+        <title id="mark-t">Gabi's symbol: glasses drawn as a SQL join</title>
+        <rect class="cell" x="56" y="50" width="18" height="7" rx="2"/><rect class="cell m" x="77" y="50" width="28" height="7" rx="2"/>
+        <rect class="cell" x="56" y="62" width="18" height="7" rx="2" style="--d:.1s"/><rect class="cell m" x="77" y="62" width="24" height="7" rx="2" style="--d:.1s"/>
+        <rect class="cell" x="58" y="74" width="16" height="7" rx="2" style="--d:.2s"/><rect class="cell m" x="77" y="74" width="20" height="7" rx="2" style="--d:.2s"/>
+        <rect class="barr" x="138" y="66" width="9" height="14" rx="2"/>
+        <rect class="barr" x="150" y="58" width="9" height="22" rx="2" style="--d:.1s"/>
+        <rect class="barr hot" x="162" y="50" width="9" height="30" rx="2" style="--d:.2s"/>
+        <rect class="barr" x="174" y="62" width="9" height="18" rx="2" style="--d:.3s"/>
+        <path class="j" d="M110 42L130 42A50 46 0 0 1 120 69.6A50 46 0 0 1 110 42Z"/>
+        <path class="o" pathLength="100" d="M30 42A50 46 0 0 0 130 42" stroke-width="6.5"/>
+        <path class="o r" pathLength="100" d="M110 42A50 46 0 0 0 210 42" stroke-width="6.5"/>
+        <path class="o b" pathLength="100" d="M30 42L210 42" stroke-width="9"/>
+        <path class="o t" pathLength="100" d="M30 43L9 35M210 43L231 35" stroke-width="6.5"/>
       </svg>
-      <figcaption>My symbol: round glasses drawn as a SQL join, with raw rows in one lens and the finished report in the other.</figcaption>
+      <figcaption>My symbol: glasses drawn as a SQL join, with raw rows in one lens and the finished report in the other.</figcaption>
     </figure>
   </div>
 </header>
@@ -303,7 +304,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <tr><td class="n">1</td><td>SQL (Microsoft SQL Server, T-SQL)</td><td><span class="lv" data-l="3"><i><b></b></i>Advanced</span></td><td>Every day: extracting, combining and analysing large datasets from different sources</td></tr>
             <tr><td class="n">2</td><td>SSIS and data warehouse concepts</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>ETL: data integration and transformation between systems</td></tr>
             <tr><td class="n">3</td><td>Power BI</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Interactive reports and dashboards, basic DAX</td></tr>
-            <tr><td class="n">4</td><td>Microsoft Fabric</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Reports and cloud automation</td></tr>
+            <tr><td class="n">4</td><td>Microsoft Fabric</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Building and maintaining complex pipelines in a Microsoft Fabric environment</td></tr>
             <tr><td class="n">5</td><td>Database design and documentation</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Maintaining databases, writing database documentation, drawing database diagrams</td></tr>
             <tr><td class="n">6</td><td>Microsoft Excel and Office</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Excel, PowerPoint, Word and Outlook in day-to-day work</td></tr>
             <tr><td class="n">7</td><td>Power Apps, Power Automate</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Automation components</td></tr>
@@ -321,7 +322,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div>
       <h2 id="about-h"><span class="scr">About me</span><span class="prt">Professional Summary</span></h2>
       <p class="lead">Data analyst with over <span data-since="2021-07">5</span> years in data analyst roles at Conduent, and earlier experience in budgeting, forecasting and performance tracking.</p>
-      <p>I use SQL every day (Microsoft SQL Server, T-SQL) to extract, combine and analyse large datasets. I design and maintain databases, use SSIS for data integration and transformation, and build interactive reports and dashboards in Power BI and Microsoft Fabric. I also write database documentation and draw database diagrams.</p>
+      <p>I use SQL every day (Microsoft SQL Server, T-SQL) to extract, combine and analyse large datasets. I build and maintain complex pipelines in a Microsoft Fabric environment, design and maintain databases, use SSIS for data integration and transformation, and build interactive reports and dashboards in Power BI. I also write database documentation and draw database diagrams.</p>
       <p>Before my data roles I handled budgeting, forecasting, performance tracking and scheduling, using HRMS and ERP software, and I started out supporting staff on a hospital's software platform. I have a law degree, studied data mining at master's level (not completed), and work in English every day in a global team.</p>
     </div>
     <aside class="card" aria-label="What I am looking for">
@@ -353,7 +354,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="org">Conduent Romania, Business Information Management</div>
           <ul>
             <li>Use SQL to extract, manipulate and analyse large datasets from various sources.</li>
-            <li>Build interactive reports and dashboards in Power BI and Microsoft Fabric that support data-driven decisions and cloud automation.</li>
+            <li>Build and maintain complex pipelines in a Microsoft Fabric environment.</li>
+            <li>Build interactive reports and dashboards in Power BI that support data-driven decisions.</li>
             <li>Design and maintain databases, using SSIS for data integration and transformation.</li>
             <li>Write database documentation and create database diagrams.</li>
             <li>Analyse workforce data to support planning and resource allocation.</li>
@@ -437,8 +439,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="ways">
       <div class="way"><div><span>Email</span><a id="mail" href="mailto:gabi.rosu@icloud.com">gabi.rosu@icloud.com</a></div><button type="button" id="copy">Copy email</button></div>
-      <div class="way"><div><span>Location</span><a href="#contact" style="text-decoration:none">Bucharest, Romania</a></div></div>
-    </div>
+          </div>
   </div>
 </section>
 
