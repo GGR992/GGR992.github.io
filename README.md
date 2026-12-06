@@ -31,3 +31,12 @@ There is nothing to install and nothing to build.
 3. Save it as `Gabi_Rosu_CV.pdf`.
 4. In this repository click **Add file → Upload files**, drop the new PDF in, and commit.
    It replaces the old one.
+
+## Numbers to update once a year
+
+The site shows how long things lasted, not dates, so a few numbers are typed in by hand.
+Around each July, open `index.html` (steps above), press `Ctrl + F` and update:
+
+* `5+` (years in data analyst roles) and `9+` (years with one employer): they appear in the top section and in the About and Experience text.
+* `3+ years` for the current role: it appears twice, once in `data-label="Senior WFM Data Analyst (3+ years)"` and once in `3+ years, current role`.
+  Also raise `data-years="3.4"` on the same line by 1 (it sets the length of the coloured timeline bar).

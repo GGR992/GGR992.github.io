@@ -21,7 +21,6 @@
   "jobTitle": "Data Analyst",
   "url": "https://ggr992.github.io/",
   "email": "mailto:gabi.rosu@icloud.com",
-  "worksFor": {"@type": "Organization", "name": "Conduent Romania"},
   "knowsAbout": ["SQL", "Microsoft SQL Server", "T-SQL", "SSIS", "ETL", "Power BI", "Microsoft Fabric", "Data pipelines", "Data analysis", "Reporting", "Database documentation"],
   "knowsLanguage": ["Romanian", "English"]
 }
@@ -141,7 +140,7 @@ tbody tr:hover{background:var(--soft)}
 .edu .item:first-of-type{border-top:0;padding-top:0}
 .edu h3{font-size:23px;margin-bottom:4px}
 .edu .meta{color:var(--muted)}
-.note{display:inline-block;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--muted);margin-top:6px}
+.note{display:inline-block;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--bg);color:var(--muted);margin-top:6px}
 .lang h3{font-size:23px;margin:0 0 10px}
 .meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:8px 0;font-size:15.5px}
 .meter .t{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
@@ -183,7 +182,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @keyframes grow{to{transform:none}}
 @media (max-width:900px){.map a span{font-size:12.5px}.left{min-width:0}.left .to{display:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig b{font-size:38px}}
 @media (max-width:760px){.seg{font-size:0;padding:0}.two{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.navrow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.map{grid-column:1/-1;grid-row:2;gap:4px}.map a{padding:6px 0}.map a span{display:none}.brand{font-size:20px}.glyph{width:44px;height:15px}.hero{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"name mark" "role role" "lead lead" "btns btns" "figs figs";column-gap:12px}.mark{align-self:end}.mark figcaption{display:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fig b{font-size:40px}.fig>span{font-size:13.5px}pre{font-size:13.5px;padding:14px}.tabs .ok{display:none}table{font-size:15px}thead{display:none}tbody tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line);gap:4px}td{display:block;padding:0;border:0;width:auto!important}td.n{display:none}.ticks span:nth-child(even){display:none}}
+@media (max-width:600px){.navrow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.map{grid-column:1/-1;grid-row:2;gap:4px}.map a{padding:6px 0}.map a span{display:none}.brand{font-size:20px}.glyph{width:44px;height:15px}.hero{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"name mark" "role role" "lead lead" "btns btns" "figs figs";column-gap:12px}.mark{align-self:end}.mark figcaption{display:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fig b{font-size:40px}.fig>span{font-size:13.5px}pre{font-size:13.5px;padding:14px}.tabs .ok{display:none}table{font-size:15px}thead{display:none}tbody tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line);gap:4px}td{display:block;padding:0;border:0;width:auto!important}td.n{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none}.btn:hover{transform:none}}
 @media print{
   @page{margin:13mm 15mm}
@@ -231,7 +230,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .job>div:last-child{display:contents}
   .job{display:flex;flex-direction:column}
   .job h3{order:1;margin:0}.org{order:2}.when{order:3}.job ul{order:4}
-  .when b::after{content:" | "}
 }
 </style>
 </head>
@@ -262,8 +260,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a class="btn pdf" href="Gabi_Rosu_CV.pdf" download>Download CV (PDF)</a>
     </div>
     <div class="figs" aria-label="Key figures">
-      <div class="fig"><b><span data-since="2021-07">5</span>+</b><span>years in data analyst roles</span></div>
-      <div class="fig"><b><span data-since="2017-07">9</span>+</b><span>years at Conduent, in a global team</span></div>
+      <div class="fig"><b>5+</b><span>years in data analyst roles</span></div>
+      <div class="fig"><b>9+</b><span>years with one employer, in a global team</span></div>
       <div class="fig"><b>C1–C2</b><span>English, every day at work</span></div>
     </div>
     <figure class="mark">
@@ -321,7 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap two">
     <div>
       <h2 id="about-h"><span class="scr">About me</span><span class="prt">Professional Summary</span></h2>
-      <p class="lead">Data analyst with over <span data-since="2021-07">5</span> years in data analyst roles at Conduent, and earlier experience in budgeting, forecasting and performance tracking.</p>
+      <p class="lead">Data analyst with over 5 years in data analyst roles, and earlier experience in budgeting, forecasting and performance tracking.</p>
       <p>I use SQL every day (Microsoft SQL Server, T-SQL) to extract, combine and analyse large datasets. I build and maintain complex pipelines in a Microsoft Fabric environment, design and maintain databases, use SSIS for data integration and transformation, and build interactive reports and dashboards in Power BI. I also write database documentation and draw database diagrams.</p>
       <p>Before my data roles I handled budgeting, forecasting, performance tracking and scheduling, using HRMS and ERP software, and I started out supporting staff on a hospital's software platform. I have a law degree, studied data mining at master's level (not completed), and work in English every day in a global team.</p>
     </div>
@@ -341,17 +339,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="experience" class="band" aria-labelledby="exp-h" style="padding-top:0" data-map="Experience">
   <div class="wrap">
     <h2 id="exp-h"><span class="scr">Experience</span><span class="prt">Work Experience</span></h2>
-    <p class="lead web">Over <span data-since="2017-07">9</span> years at Conduent, moving from operations planning into data analysis, after two years in hospital IT.</p>
+    <p class="lead web">Over 9 years with my current employer, moving from operations planning into data analysis, after 2 years in hospital IT.</p>
     <div class="line" aria-hidden="true" data-reveal>
       <div class="bar" id="bar"></div>
       <div class="ticks" id="ticks"></div>
     </div>
     <div class="jobs">
-      <article class="job" data-from="2023-07" data-label="Senior WFM Data Analyst" data-tone="100">
-        <div class="when"><b>July 2023 – Present</b>Bucharest</div>
+      <article class="job" data-years="3.4" data-label="Senior WFM Data Analyst (3+ years)" data-tone="100">
+        <div class="when"><b>3+ years, current role</b></div>
         <div>
           <h3>Senior WFM Data Analyst</h3>
-          <div class="org">Conduent Romania, Business Information Management</div>
+          <div class="org">Global business services company, Business Information Management</div>
           <ul>
             <li>Use SQL to extract, manipulate and analyse large datasets from various sources.</li>
             <li>Build and maintain complex pipelines in a Microsoft Fabric environment.</li>
@@ -362,33 +360,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           </ul>
         </div>
       </article>
-      <article class="job" data-from="2021-07" data-to="2023-07" data-label="WFM Data Analyst" data-tone="72">
-        <div class="when"><b>July 2021 – July 2023</b>Bucharest</div>
+      <article class="job" data-years="2" data-label="WFM Data Analyst (2 years)" data-tone="72">
+        <div class="when"><b>2 years</b></div>
         <div>
           <h3>WFM Data Analyst</h3>
-          <div class="org">Conduent Romania</div>
+          <div class="org">Global business services company</div>
           <ul>
             <li>Member of a global team of workforce management experts with broad IT knowledge.</li>
             <li>Made sure the company's workforce management applications were implemented and configured to meet each client's requirements.</li>
           </ul>
         </div>
       </article>
-      <article class="job" data-from="2017-07" data-to="2021-07" data-label="WFM Analyst" data-tone="45">
-        <div class="when"><b>July 2017 – July 2021</b>Bucharest</div>
+      <article class="job" data-years="4" data-label="WFM Analyst (4 years)" data-tone="45">
+        <div class="when"><b>4 years</b></div>
         <div>
           <h3>WFM Analyst</h3>
-          <div class="org">Conduent Romania</div>
+          <div class="org">Global business services company</div>
           <ul>
             <li>Handled budgeting, forecasting, performance tracking, data analytics, scheduling and recruitment.</li>
             <li>Used WFM (NICE IEX), HRMS and ERP software across manufacturing, distribution and retail operations.</li>
           </ul>
         </div>
       </article>
-      <article class="job" data-from="2015-07" data-to="2017-07" data-label="ERP Operations" data-tone="0">
-        <div class="when"><b>July 2015 – July 2017</b>Iasi</div>
+      <article class="job" data-years="2" data-label="ERP Operations (2 years)" data-tone="0">
+        <div class="when"><b>2 years</b></div>
         <div>
           <h3>ERP Operations</h3>
-          <div class="org">Arcadia Hospital, IT department</div>
+          <div class="org">Hospital, IT department</div>
           <ul>
             <li>Provided technical support to staff on the hospital's software platform.</li>
             <li>Implemented new projects and program functions based on management requirements.</li>
@@ -405,17 +403,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="edu">
       <h2 id="edu-h">Education</h2>
       <div class="item">
-        <h3>Law Degree</h3>
-        <div class="meta">Petre Andrei University, Iasi, 2015 – 2021</div>
+        <h3>Law degree</h3>
+        <div class="meta">4-year programme</div>
       </div>
       <div class="item">
-        <h3>Data Mining, master's coursework</h3>
-        <div class="meta">Alexandru Ioan Cuza University, Iasi, 2021 – 2023</div>
+        <h3>Data Mining master's programme</h3>
+        <div class="meta">2 years of study</div>
         <span class="note">Not completed</span>
       </div>
       <div class="item">
         <h3>Technical diplomas</h3>
-        <div class="meta">Automotive Diagnostic Technician (2011 – 2015) and AutoCAD Technician Designer (2008 – 2011), Mihail Sturdza Technical College, Iasi</div>
+        <div class="meta">Automotive diagnostic technician (4 years) and AutoCAD technician designer (3 years)</div>
       </div>
     </div>
     <div class="lang" data-reveal>
@@ -450,29 +448,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
   const now = new Date();
-  const ym = s => { const [y, m] = s.split('-').map(Number); return new Date(y, m - 1, 1); };
-  const yearsSince = s => Math.floor((now - ym(s)) / (365.25 * 864e5));
-  for (const el of document.querySelectorAll('[data-since]')) el.textContent = String(yearsSince(el.dataset.since));
   document.getElementById('yr').textContent = String(now.getFullYear());
   document.getElementById('rows').textContent = '(' + document.querySelectorAll('#skills tbody tr').length + ' rows affected)';
 
   const jobs = [...document.querySelectorAll('.job')].reverse();
-  const start = ym(jobs[0].dataset.from), span = now - start;
+  const span = jobs.reduce((t, j) => t + Number(j.dataset.years), 0);
   const bar = document.getElementById('bar'), ticks = document.getElementById('ticks');
   bar.innerHTML = jobs.map(j => {
-    const from = ym(j.dataset.from), to = j.dataset.to ? ym(j.dataset.to) : now;
-    const w = ((to - from) / span * 100).toFixed(2);
+    const w = (Number(j.dataset.years) / span * 100).toFixed(2);
     const t = Number(j.dataset.tone);
     const bg = t ? 'color-mix(in srgb, var(--red) ' + t + '%, var(--soft))' : 'var(--line)';
     const fg = t > 60 ? 'var(--onred)' : 'var(--ink)';
     return '<div class="seg" style="width:' + w + '%;background:' + bg + ';color:' + fg + '">' + j.dataset.label + '</div>';
   }).join('');
-  const y0 = start.getFullYear(), y1 = now.getFullYear(), out = [];
-  for (let y = y0; y <= y1; y += 2) {
-    const left = Math.max(0, (new Date(y, y === y0 ? start.getMonth() : 0, 1) - start) / span * 100);
-    if (left < 96) out.push('<span style="left:' + left.toFixed(2) + '%">' + y + '</span>');
-  }
-  ticks.innerHTML = out.join('');
+  ticks.innerHTML = '<span style="left:0">' + Math.floor(span) + ' years ago</span><span style="left:100%;transform:translateX(-100%)">Today</span>';
 
   // Inside a preview frame the PDF is not available, so hide its buttons there.
   if (window.self !== window.top) for (const b of document.querySelectorAll('.pdf')) b.style.display = 'none';
