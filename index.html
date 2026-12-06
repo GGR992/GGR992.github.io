@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabi Rosu, Data Analyst</title>
+<meta name="description" content="Gabi Rosu, data analyst in Bucharest. SQL (Microsoft SQL Server, T-SQL) every day, SSIS for ETL, and reporting in Power BI and Microsoft Fabric.">
+<meta property="og:title" content="Gabi Rosu, Data Analyst">
+<meta property="og:description" content="Data analyst in Bucharest: SQL, SSIS, Power BI and Microsoft Fabric.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ggr992.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ff4a1c'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23111'%3EGR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Gabi Rosu",
+  "jobTitle": "Data Analyst",
+  "url": "https://ggr992.github.io/",
+  "email": "mailto:gabi.rosu@icloud.com",
+  "address": {"@type": "PostalAddress", "addressLocality": "Bucharest", "addressCountry": "RO"},
+  "worksFor": {"@type": "Organization", "name": "Conduent Romania"},
+  "knowsAbout": ["SQL", "Microsoft SQL Server", "T-SQL", "SSIS", "ETL", "Power BI", "Microsoft Fabric", "Data analysis", "Reporting", "Database documentation"],
+  "knowsLanguage": ["Romanian", "English"]
+}
+</script>
+<style>
+/* VOICE  personal website for recruiters: confident, plain, nothing oversold
+   IDEA   a SQL Server query and its results grid: the person who lives in SQL answers "what can you do?" with a query
+   PICTURE the query editor with its result set, sitting on a vermilion field that bleeds to both edges
+   COLOUR white or near-black ground, ink, vermilion #ff4a1c as the one solid field; muted warm grey support
+   TYPE   Sofia Sans Condensed 800 for the name and headings, Instrument Sans for text, JetBrains Mono only inside the editor
+   LAYOUT laptop: nav, name across the top with three key figures on its right, the vermilion band with the query below.
+          phone: name, figures in a row, then the query; every later section stacks to one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f4ede8);--muted:light-dark(#5b524c,#b8aca4);--line:light-dark(#e6e0dc,#33281f);--panel:light-dark(#ffffff,#1b1411);--soft:light-dark(#f6f2ef,#1e1714);--red:#ff4a1c;--redink:light-dark(#c2310c,#ff7a55);--onred:#120d0b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:18px}
+h3{font-size:26px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.prt{display:none}
+.lead{font-size:19px;color:var(--muted);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:"Sofia Sans Condensed",Inter,sans-serif;font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--red);color:var(--onred);font-style:normal;font-size:16px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:var(--soft)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;padding-bottom:36px}
+.name{font-size:clamp(68px,11vw,150px);line-height:.92;letter-spacing:-.03em}
+.role{font-family:"Sofia Sans Condensed",Inter,sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin:14px 0 10px}
+.hero .lead{margin-bottom:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 16px "Instrument Sans",Inter,sans-serif;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.figs{display:grid;gap:18px;padding-left:28px;border-left:2px solid var(--line)}
+.fig b{display:block;font-family:"Sofia Sans Condensed",Inter,sans-serif;font-size:clamp(44px,5vw,64px);line-height:1;font-weight:800;color:var(--redink);white-space:nowrap}
+.fig>span{color:var(--muted);font-size:15px}
+.field{background:var(--red);padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px)}
+.editor{background:var(--panel);border-radius:14px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -24px rgba(0,0,0,.45);overflow:hidden}
+.tabs{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.tabs .dot{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.tabs .file{margin-left:8px;padding:4px 12px;border-radius:6px;background:var(--soft);color:var(--ink);font:600 13.5px "JetBrains Mono",ui-monospace,monospace}
+.tabs .ok{margin-left:auto;white-space:nowrap}
+.tabs .ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f9d55;margin-right:8px}
+pre{margin:0;padding:18px 20px;overflow-x:auto;font:15px/1.7 "JetBrains Mono",ui-monospace,monospace;border-bottom:1px solid var(--line)}
+.k{color:var(--redink);font-weight:600}
+.c{color:var(--muted)}
+.cur{display:inline-block;width:9px;height:1.1em;background:var(--ink);vertical-align:-3px;margin-left:2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.grid{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font:600 13.5px "JetBrains Mono",ui-monospace,monospace;color:var(--muted);padding:10px 16px;border-bottom:1px solid var(--line);background:var(--soft);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+td:nth-child(2){font-weight:600;width:30%}
+td:nth-child(3){white-space:nowrap;width:1%}
+th.n,td.n{width:1%;color:var(--muted);font:13.5px "JetBrains Mono",ui-monospace,monospace;text-align:right}
+tbody tr:hover{background:var(--soft)}
+.lv{display:inline-flex;align-items:center;gap:8px;font-size:14.5px}
+.lv i{display:inline-flex;gap:3px}
+.lv i::before,.lv i::after,.lv i b{content:"";width:9px;height:9px;border-radius:2px;background:var(--line);display:inline-block}
+.lv[data-l="3"] i::before,.lv[data-l="3"] i b,.lv[data-l="3"] i::after{background:var(--red)}
+.lv[data-l="2"] i::before,.lv[data-l="2"] i b{background:var(--red)}
+.lv[data-l="1"] i::before{background:var(--red)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;font:13.5px "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.card{background:var(--soft);border-radius:14px;padding:24px 26px}
+.card h3{margin-bottom:12px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:10px 0;border-top:1px solid var(--line);font-weight:500}
+.card li:first-child{border-top:0}
+.card p{color:var(--muted);margin:14px 0 0;font-size:15.5px}
+.line{position:relative;margin:26px 0 48px}
+.bar{display:flex;height:58px;border-radius:10px;overflow:hidden}
+.seg{display:flex;align-items:center;padding:0 12px;font-weight:600;font-size:14px;color:var(--onred);white-space:nowrap;overflow:hidden;border-right:2px solid var(--bg)}
+.seg:last-child{border-right:0}
+.ticks{position:relative;height:24px;margin-top:6px}
+.ticks span{position:absolute;transform:translateX(-50%);font-size:13.5px;color:var(--muted);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.jobs{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.when{color:var(--muted);font-size:15.5px}
+.when b{display:block;color:var(--ink);font-size:16.5px;white-space:nowrap}
+.job h3{margin-bottom:4px}
+.org{color:var(--muted);margin-bottom:10px}
+.job ul,.edu ul{margin:0;padding-left:20px}
+.job li{margin:5px 0;max-width:72ch}
+.edu .item{padding:16px 0;border-top:1px solid var(--line)}
+.edu .item:first-of-type{border-top:0;padding-top:0}
+.edu h3{font-size:23px;margin-bottom:4px}
+.edu .meta{color:var(--muted)}
+.note{display:inline-block;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--muted);margin-top:6px}
+.lang h3{font-size:23px;margin:0 0 10px}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:8px 0;font-size:15.5px}
+.meter .t{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter .t i{display:block;height:100%;background:var(--red)}
+.meter b{text-align:right}
+.contact{background:var(--red);color:var(--onred)}
+.contact h2{color:var(--onred)}
+.contact .two{align-items:center}
+.contact p{font-size:19px;max-width:52ch}
+.ways{display:grid;gap:12px}
+.way{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.9);color:#111;border-radius:12px;padding:14px 18px}
+.way span{font-size:14px;color:#5b524c;display:block}
+.way a{font-weight:600;font-size:18px;overflow-wrap:anywhere;color:#111}
+.way button{min-height:44px;padding:0 16px;border-radius:9px;border:2px solid #111;background:transparent;color:#111;font:600 15px "Instrument Sans",Inter,sans-serif;cursor:pointer}
+.contact .btn{border-color:var(--onred);color:var(--onred)}
+footer{padding:22px max(5vw,16px);color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr));padding-left:0;border-left:0;border-top:2px solid var(--line);padding-top:18px}}
+@media (max-width:760px){.seg{font-size:0;padding:0}.two{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.links{width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none;padding:8px 10px}.fig b{font-size:40px}.fig>span{font-size:13.5px}pre{font-size:13.5px;padding:14px}.tabs .ok{display:none}table{font-size:15px}thead{display:none}tbody tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line);gap:4px}td{display:block;padding:0;border:0;width:auto!important}td.n{display:none}.ticks span:nth-child(even){display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{animation:none}.btn:hover{transform:none}}
+@media print{
+  @page{margin:13mm 15mm}
+  :root{--bg:#fff;--ink:#111;--muted:#444;--line:#ccc;--soft:#fff;--panel:#fff;--redink:#111}
+  body{font:10pt/1.4 Inter,"Instrument Sans",Arial,sans-serif;background:#fff;color:#111}
+  nav,.btns,.figs,pre,.tabs,.foot,.line,.card,.scr,.web,footer,.cur,.contact{display:none!important}
+  .prt{display:block}
+  .band,.field{padding:0;background:#fff!important;color:#111}
+  h1,h2,h3{font-family:Inter,Arial,sans-serif;letter-spacing:0}
+  .name{font-size:24pt;line-height:1.1}
+  .role{font-size:13pt;margin:4px 0}
+  h2{font-size:12.5pt;margin:12px 0 5px;padding-bottom:2px;border-bottom:1px solid #999}
+  h3,.edu h3,.lang h3{font-size:11pt}
+  .hero{display:block;padding:0}
+  .lead{font-size:10pt;color:#111;max-width:none}
+  p{margin:0 0 6px}
+  .two{display:block}
+  .editor{box-shadow:none;border-radius:0}
+  thead,td.n{display:none}
+  table,tbody{display:block;font-size:10pt}
+  tbody tr{display:list-item;margin-left:16px;padding:1px 0;border:0}
+  td{display:inline;padding:0;border:0;font-weight:400!important}
+  td:nth-child(2){font-weight:600!important}
+  td+td::before{content:" – "}
+  td.n+td::before{content:none}
+  .lv i{display:none}
+  .jobs{display:block}
+  h2,h3{break-after:avoid}
+  .job{display:block;padding:6px 0 2px;border:0}
+  .org,.when{break-after:avoid}
+  .job li{break-inside:avoid}
+  .edu .item{break-inside:avoid}
+  .when b{display:inline;font-size:10.5pt}
+  .when{font-size:10pt}
+  .org{margin:0 0 2px}
+  .job li{margin:1px 0}
+  .edu .item{padding:4px 0;border:0}
+  .note{padding:0;background:none}
+  .meter{display:block;margin:2px 0}
+  .meter .t{display:none}
+  .meter b::before{content:": "}
+  body{display:flex;flex-direction:column}
+  #about{order:1}#skills{order:2}#experience{order:3}#education{order:4}
+  .job>div:last-child{display:contents}
+  .job{display:flex;flex-direction:column}
+  .job h3{order:1;margin:0}.org{order:2}.when{order:3}.job ul{order:4}
+  .when b::after{content:" | "}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>GR</i>Gabi Rosu</a>
+    <div class="links">
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="band">
+  <div class="wrap hero">
+    <div>
+      <h1 class="name">Gabi Rosu</h1>
+      <p class="role">Data analyst: SQL, ETL and BI reporting</p>
+      <p class="prt">Bucharest, Romania | gabi.rosu@icloud.com | ggr992.github.io</p>
+      <p class="lead web">I work in SQL every day, move data between systems with SSIS, and build reports in Power BI and Microsoft Fabric. Based in Bucharest.</p>
+      <div class="btns">
+        <a class="btn main" href="#contact">Get in touch</a>
+        <a class="btn pdf" href="Gabi_Rosu_CV.pdf" download>Download CV (PDF)</a>
+      </div>
+    </div>
+    <div class="figs" aria-label="Key figures">
+      <div class="fig"><b><span data-since="2021-07">5</span>+</b><span>years in data analyst roles</span></div>
+      <div class="fig"><b><span data-since="2017-07">9</span>+</b><span>years at Conduent, in a global team</span></div>
+      <div class="fig"><b>C1–C2</b><span>English, every day at work</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="skills" class="band field" aria-labelledby="skills-h">
+  <div class="wrap">
+    <div class="editor">
+      <div class="tabs" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="file">skills.sql</span><span class="ok">Query executed successfully</span></div>
+<pre aria-label="SQL query"><code><span class="c">-- What I work with, strongest first</span>
+<span class="k">SELECT</span>   skill, level, how_i_use_it
+<span class="k">FROM</span>     cv.Skills
+<span class="k">WHERE</span>    owner = <span class="k">N'Gabi Rosu'</span>
+<span class="k">ORDER BY</span> level_rank;<span class="cur"></span></code></pre>
+      <h2 id="skills-h" class="prt">Skills</h2>
+      <div class="grid">
+        <table>
+          <thead><tr><th class="n">#</th><th>skill</th><th>level</th><th>how_i_use_it</th></tr></thead>
+          <tbody>
+            <tr><td class="n">1</td><td>SQL (Microsoft SQL Server, T-SQL)</td><td><span class="lv" data-l="3"><i><b></b></i>Advanced</span></td><td>Every day: extracting, combining and analysing large datasets from different sources</td></tr>
+            <tr><td class="n">2</td><td>SSIS and data warehouse concepts</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>ETL: data integration and transformation between systems</td></tr>
+            <tr><td class="n">3</td><td>Power BI</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Interactive reports and dashboards, basic DAX</td></tr>
+            <tr><td class="n">4</td><td>Microsoft Fabric</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Reports and cloud automation</td></tr>
+            <tr><td class="n">5</td><td>Database design and documentation</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Maintaining databases, writing database documentation, drawing database diagrams</td></tr>
+            <tr><td class="n">6</td><td>Microsoft Excel and Office</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Excel, PowerPoint, Word and Outlook in day-to-day work</td></tr>
+            <tr><td class="n">7</td><td>Power Apps, Power Automate</td><td><span class="lv" data-l="2"><i><b></b></i>Working knowledge</span></td><td>Automation components</td></tr>
+            <tr><td class="n">8</td><td>Python, R</td><td><span class="lv" data-l="1"><i><b></b></i>Basic</span></td><td>University coursework, mainly working with data frames</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="foot" aria-hidden="true"><span id="rows">(8 rows affected)</span><span>Bucharest, Romania</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band" aria-labelledby="about-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="about-h"><span class="scr">About me</span><span class="prt">Professional Summary</span></h2>
+      <p class="lead">Data analyst with over <span data-since="2021-07">5</span> years in data analyst roles at Conduent, and earlier experience in budgeting, forecasting and performance tracking.</p>
+      <p>I use SQL every day (Microsoft SQL Server, T-SQL) to extract, combine and analyse large datasets. I design and maintain databases, use SSIS for data integration and transformation, and build interactive reports and dashboards in Power BI and Microsoft Fabric. I also write database documentation and draw database diagrams.</p>
+      <p>Before my data roles I handled budgeting, forecasting, performance tracking and scheduling, using HRMS and ERP software, and I started out supporting staff on a hospital's software platform. I have a law degree, studied data mining at master's level (not completed), and work in English every day in a global team.</p>
+    </div>
+    <aside class="card" aria-label="What I am looking for">
+      <h3>Roles I'm looking for</h3>
+      <ul>
+        <li>Data analyst</li>
+        <li>BI and reporting analyst</li>
+        <li>Data quality and data governance</li>
+        <li>Business analyst for data and reporting</li>
+      </ul>
+      <p>Bucharest, hybrid or remote. I value teams that offer training.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="experience" class="band" aria-labelledby="exp-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="exp-h"><span class="scr">Experience</span><span class="prt">Work Experience</span></h2>
+    <p class="lead web">Over <span data-since="2017-07">9</span> years at Conduent, moving from operations planning into data analysis, after two years in hospital IT.</p>
+    <div class="line" aria-hidden="true">
+      <div class="bar" id="bar"></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <div class="jobs">
+      <article class="job" data-from="2023-07" data-label="Senior WFM Data Analyst" data-tone="100">
+        <div class="when"><b>July 2023 – Present</b>Bucharest</div>
+        <div>
+          <h3>Senior WFM Data Analyst</h3>
+          <div class="org">Conduent Romania, Business Information Management</div>
+          <ul>
+            <li>Use SQL to extract, manipulate and analyse large datasets from various sources.</li>
+            <li>Build interactive reports and dashboards in Power BI and Microsoft Fabric that support data-driven decisions and cloud automation.</li>
+            <li>Design and maintain databases, using SSIS for data integration and transformation.</li>
+            <li>Write database documentation and create database diagrams.</li>
+            <li>Analyse workforce data to support planning and resource allocation.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job" data-from="2021-07" data-to="2023-07" data-label="WFM Data Analyst" data-tone="72">
+        <div class="when"><b>July 2021 – July 2023</b>Bucharest</div>
+        <div>
+          <h3>WFM Data Analyst</h3>
+          <div class="org">Conduent Romania</div>
+          <ul>
+            <li>Member of a global team of workforce management experts with broad IT knowledge.</li>
+            <li>Made sure the company's workforce management applications were implemented and configured to meet each client's requirements.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job" data-from="2017-07" data-to="2021-07" data-label="WFM Analyst" data-tone="45">
+        <div class="when"><b>July 2017 – July 2021</b>Bucharest</div>
+        <div>
+          <h3>WFM Analyst</h3>
+          <div class="org">Conduent Romania</div>
+          <ul>
+            <li>Handled budgeting, forecasting, performance tracking, data analytics, scheduling and recruitment.</li>
+            <li>Used WFM (NICE IEX), HRMS and ERP software across manufacturing, distribution and retail operations.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job" data-from="2015-07" data-to="2017-07" data-label="ERP Operations" data-tone="0">
+        <div class="when"><b>July 2015 – July 2017</b>Iasi</div>
+        <div>
+          <h3>ERP Operations</h3>
+          <div class="org">Arcadia Hospital, IT department</div>
+          <ul>
+            <li>Provided technical support to staff on the hospital's software platform.</li>
+            <li>Implemented new projects and program functions based on management requirements.</li>
+            <li>Maintained the programs that kept equipment and departments running from a software perspective.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="band" aria-labelledby="edu-h" style="background:var(--soft)">
+  <div class="wrap two">
+    <div class="edu">
+      <h2 id="edu-h">Education</h2>
+      <div class="item">
+        <h3>Law Degree</h3>
+        <div class="meta">Petre Andrei University, Iasi, 2015 – 2021</div>
+      </div>
+      <div class="item">
+        <h3>Data Mining, master's coursework</h3>
+        <div class="meta">Alexandru Ioan Cuza University, Iasi, 2021 – 2023</div>
+        <span class="note">Not completed</span>
+      </div>
+      <div class="item">
+        <h3>Technical diplomas</h3>
+        <div class="meta">Automotive Diagnostic Technician (2011 – 2015) and AutoCAD Technician Designer (2008 – 2011), Mihail Sturdza Technical College, Iasi</div>
+      </div>
+    </div>
+    <div class="lang">
+      <h2>Languages</h2>
+      <h3>Romanian: native</h3>
+      <h3 style="margin-top:22px">English</h3>
+      <div class="meter"><span>Listening</span><span class="t"><i style="width:100%"></i></span><b>C2</b></div>
+      <div class="meter"><span>Reading</span><span class="t"><i style="width:100%"></i></span><b>C2</b></div>
+      <div class="meter"><span>Writing</span><span class="t"><i style="width:83.3%"></i></span><b>C1</b></div>
+      <div class="meter"><span>Speaking</span><span class="t"><i style="width:83.3%"></i></span><b>C1</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band contact" aria-labelledby="contact-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="contact-h">Let's talk about a data role</h2>
+      <p class="web">If you are hiring for data analysis, reporting or data quality in Bucharest, I would be glad to hear from you.</p>
+      <a class="btn pdf" href="Gabi_Rosu_CV.pdf" download>Download CV (PDF)</a>
+    </div>
+    <div class="ways">
+      <div class="way"><div><span>Email</span><a id="mail" href="mailto:gabi.rosu@icloud.com">gabi.rosu@icloud.com</a></div><button type="button" id="copy">Copy email</button></div>
+      <div class="way"><div><span>Location</span><a href="#contact" style="text-decoration:none">Bucharest, Romania</a></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr">2026</span> Gabi Rosu</span><a href="#top">Back to top</a></div>
+</footer>
+
+<script>
+{
+  const now = new Date();
+  const ym = s => { const [y, m] = s.split('-').map(Number); return new Date(y, m - 1, 1); };
+  const yearsSince = s => Math.floor((now - ym(s)) / (365.25 * 864e5));
+  for (const el of document.querySelectorAll('[data-since]')) el.textContent = String(yearsSince(el.dataset.since));
+  document.getElementById('yr').textContent = String(now.getFullYear());
+  document.getElementById('rows').textContent = '(' + document.querySelectorAll('#skills tbody tr').length + ' rows affected)';
+
+  const jobs = [...document.querySelectorAll('.job')].reverse();
+  const start = ym(jobs[0].dataset.from), span = now - start;
+  const bar = document.getElementById('bar'), ticks = document.getElementById('ticks');
+  bar.innerHTML = jobs.map(j => {
+    const from = ym(j.dataset.from), to = j.dataset.to ? ym(j.dataset.to) : now;
+    const w = ((to - from) / span * 100).toFixed(2);
+    const t = Number(j.dataset.tone);
+    const bg = t ? 'color-mix(in srgb, var(--red) ' + t + '%, var(--soft))' : 'var(--line)';
+    const fg = t > 60 ? 'var(--onred)' : 'var(--ink)';
+    return '<div class="seg" style="width:' + w + '%;background:' + bg + ';color:' + fg + '">' + j.dataset.label + '</div>';
+  }).join('');
+  const y0 = start.getFullYear(), y1 = now.getFullYear(), out = [];
+  for (let y = y0; y <= y1; y += 2) {
+    const left = Math.max(0, (new Date(y, y === y0 ? start.getMonth() : 0, 1) - start) / span * 100);
+    if (left < 96) out.push('<span style="left:' + left.toFixed(2) + '%">' + y + '</span>');
+  }
+  ticks.innerHTML = out.join('');
+
+  // Inside a preview frame the PDF is not available, so hide its buttons there.
+  if (window.self !== window.top) for (const b of document.querySelectorAll('.pdf')) b.style.display = 'none';
+
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    const addr = document.getElementById('mail').textContent.trim();
+    try { await navigator.clipboard.writeText(addr); copy.textContent = 'Copied'; }
+    catch (e) { copy.textContent = 'Select and copy above'; }
+    setTimeout(() => { copy.textContent = 'Copy email'; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
