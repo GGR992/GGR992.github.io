@@ -66,6 +66,15 @@ nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,t
 .map a:hover span{color:var(--ink)}
 .left{font-size:13.5px;color:var(--muted);white-space:nowrap;text-align:right;min-width:10.5em}
 .left b{color:var(--ink);font-weight:600}
+.tools{display:flex;align-items:center;gap:12px}
+.snd{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;flex:none;padding:0}
+.snd[hidden]{display:none}
+.snd:hover{background:var(--soft)}
+.snd svg{width:22px;height:22px;overflow:visible}
+.snd rect{fill:currentColor}
+.snd .slash{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.snd.on{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.snd.on .slash{display:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"name mark" "role mark" "lead mark" "btns mark" "figs mark";column-gap:clamp(24px,5vw,72px);align-items:start}
 .name{grid-area:name}.role{grid-area:role}.hero .lead{grid-area:lead}.btns{grid-area:btns}.figs{grid-area:figs}
@@ -180,6 +189,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{to{opacity:1;transform:none}}
 @keyframes grow{to{transform:none}}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:no-preference){.snd.on rect{transform-box:fill-box;transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate}.snd.on rect:nth-child(2){animation-delay:-.5s}.snd.on rect:nth-child(3){animation-delay:-.25s}}
 @media (max-width:900px){.map a span{font-size:12.5px}.left{min-width:0}.left .to{display:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig b{font-size:38px}}
 @media (max-width:760px){.seg{font-size:0;padding:0}.two{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.navrow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.map{grid-column:1/-1;grid-row:2;gap:4px}.map a{padding:6px 0}.map a span{display:none}.brand{font-size:20px}.glyph{width:44px;height:15px}.hero{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"name mark" "role role" "lead lead" "btns btns" "figs figs";column-gap:12px}.mark{align-self:end}.mark figcaption{display:none}.figs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fig b{font-size:40px}.fig>span{font-size:13.5px}pre{font-size:13.5px;padding:14px}.tabs .ok{display:none}table{font-size:15px}thead{display:none}tbody tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line);gap:4px}td{display:block;padding:0;border:0;width:auto!important}td.n{display:none}}
@@ -245,7 +256,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <li><a href="#education" title="Education"><span>Education</span><i><b></b></i></a></li>
       <li><a href="#contact" title="Contact"><span>Contact</span><i><b></b></i></a></li>
     </ol>
-    <span class="left" id="left" aria-live="off">about 3 min<span class="to"> to the end</span></span>
+    <div class="tools">
+      <span class="left" id="left" aria-live="off">about 3 min<span class="to"> to the end</span></span>
+      <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Music on or off" title="Music on or off" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="3.5" height="11" rx="1"/><rect x="10.25" y="4" width="3.5" height="16" rx="1"/><rect x="16.5" y="12" width="3.5" height="8" rx="1"/><line class="slash" x1="3" y1="21" x2="21" y2="3"/></svg></button>
+    </div>
   </div>
 </nav>
 
@@ -441,6 +455,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 
+<audio id="music" src="music.mp3" loop preload="none"></audio>
 <footer>
   <div class="wrap"><span>© <span id="yr">2026</span> Gabi Rosu</span><a href="#top">Back to top</a></div>
 </footer>
@@ -523,6 +538,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     const revealWatch = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); revealWatch.unobserve(e.target); } }, { threshold: 0.4 });
     for (const el of document.querySelectorAll('[data-reveal]')) revealWatch.observe(el);
   }
+
+  // Background music at half volume. Browsers only allow sound after the visitor's first tap,
+  // click or key press, so it starts then; the button in the top bar turns it on and off.
+  const music = document.getElementById('music'), snd = document.getElementById('snd');
+  const store = v => { try { if (v === undefined) return localStorage.getItem('cv-music'); localStorage.setItem('cv-music', v); } catch (e) { return null; } };
+  const probe = document.createElement('audio'); probe.volume = 0.5;
+  const volumeWorks = probe.volume === 0.5; // false on iPhone and iPad, where volume is fixed
+  let ctx = null, wasPlaying = false;
+  const show = on => { snd.classList.toggle('on', on); snd.setAttribute('aria-pressed', String(on)); };
+  const route = () => {
+    if (volumeWorks || ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = new AC();
+    const gain = ctx.createGain();
+    gain.gain.value = 0.5;
+    ctx.createMediaElementSource(music).connect(gain).connect(ctx.destination);
+  };
+  const play = () => {
+    route();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return music.play().then(() => { show(true); unkick(); }).catch(() => show(false));
+  };
+  const stop = () => { music.pause(); show(false); };
+  const events = ['pointerup', 'touchend', 'click', 'keydown'];
+  const kick = e => {
+    if (snd.contains(e.target) || store() === 'off' || !music.paused) return;
+    play();
+  };
+  function unkick() { for (const t of events) document.removeEventListener(t, kick, true); }
+  fetch('music.mp3', { method: 'HEAD' }).then(r => {
+    if (!r.ok) return;
+    snd.hidden = false;
+    music.volume = 0.5;
+    snd.addEventListener('click', () => { if (music.paused) { store('on'); play(); } else { store('off'); stop(); } });
+    if (store() === 'off') return;
+    for (const t of events) document.addEventListener(t, kick, true);
+    if (volumeWorks) music.play().then(() => { show(true); unkick(); }).catch(() => {});
+  }).catch(() => {});
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { wasPlaying = !music.paused; music.pause(); }
+    else if (wasPlaying) play();
+  });
 
   const copy = document.getElementById('copy');
   copy.addEventListener('click', async () => {
